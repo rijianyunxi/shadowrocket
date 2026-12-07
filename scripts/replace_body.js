@@ -1,4 +1,5 @@
 let body = $response.body;
+$notification.post("111");
 
 if (!body || typeof body !== "string" || !body.includes('"rxrq"')) {
   $done({});
