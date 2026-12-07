@@ -1,0 +1,9 @@
+#!name=响应体字段替换示例
+#!desc=通过远程 HTTPS 链接加载脚本并修改响应体
+
+[Script]
+# script-path 必须填写 JS 文件的完整 HTTPS 直链
+http-response ^https?:\/\/.*\.example\.com\/.* requires-body=1, max-size=0, script-path=https://example.com/shadowrocket/scripts/replace_body.js
+
+[MITM]
+hostname = %APPEND% *.example.com
