@@ -9,19 +9,6 @@ if (body) {
   body = body.replace(/"xz"\s*:\s*"[^"]*"/g, '"xz":"4年"');
   body = body.replace(/"yxmc"\s*:\s*"[^"]*"/g, '"yxmc":"清华大学"');
 }
-
+$notification.post("接口响应捕获");
 $done({ body });
 
-
-// let body = $response.body;
-
-// if (body) {
-//   // 截取前 200 个字符，避免响应体过长导致系统弹窗被截断或无法弹出
-//   let preview = body.length > 200 ? body.substring(0, 200) + "..." : body;
-
-//   // 发送系统通知弹窗：参数依次为 (标题, 副标题, 正文内容)
-//   $notification.post("接口响应捕获", $request.url, preview);
-// }
-
-// // 必须调用 $done() 放行请求，否则页面会一直处于加载卡死状态
-// $done({ body });
