@@ -3,7 +3,7 @@
 
 [Script]
 # 匹配目标域名下的接口，触发响应体修改脚本
-http-response ^https:\/\/my\.example\.com\.cn\/archive\/wap\/gdjy\/xj\/detail\.action requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/rijianyunxi/shadowrocket/refs/heads/main/scripts/replace_body.js
+http-response ^https:\/\/my\.chsi\.com\.cn\/archive\/wap\/gdjy\/xj\/detail\.action requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/rijianyunxi/shadowrocket/refs/heads/main/scripts/replace_body.js
 
 [MITM]
 hostname = %APPEND% *.chsi.com.cn
