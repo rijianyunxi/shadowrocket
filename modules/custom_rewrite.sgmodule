@@ -1,9 +1,10 @@
-#!name=1111响应体字段替换示例
+#!name=2222响应体字段替换示例
 #!desc=演示如何在 Shadowrocket 中通过 MitM 和脚本修改 JSON 响应体
 
+
 [Script]
-# 匹配目标域名下的接口，触发响应体修改脚本
-http-response ^https?:\/\/.*\.chsi\.com\.cn\/.* requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/rijianyunxi/shadowrocket/refs/heads/main/scripts/replace_body.js
+# 仅精确匹配学籍详情接口，避免误伤照片接口
+学籍信息修改 = type=http-response,pattern=^https://my\.chsi\.com\.cn/archive/wap/gdjy/xj/detail\.action,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/rijianyunxi/shadowrocket/refs/heads/main/scripts/replace_body.js
 
 [MITM]
 hostname = %APPEND% *.chsi.com.cn
